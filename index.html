@@ -12,7 +12,7 @@
 <body>
 
 <header class="app-header">
-  <h1>🕌 Namaz Alarm</h1>
+  <h1><img src="icons/icon-192.png" alt="" class="app-icon">Namaz Alarm</h1>
   <button id="periodBtn" class="period-btn" title="Period Mode" aria-label="Period Mode">
     <svg viewBox="0 0 24 24" class="drop-icon" aria-hidden="true"><path d="M12 2C12 2 5.5 10.2 5.5 15a6.5 6.5 0 0 0 13 0C18.5 10.2 12 2 12 2Z" fill="#c1122f"/><path d="M9 15.2a3.2 3.2 0 0 0 2.2 3.2" stroke="#ffb3c1" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
     <span id="periodDot" class="period-dot" hidden></span>
@@ -34,7 +34,7 @@
   <div id="periodBanner" class="period-banner" hidden></div>
 
   <div id="zikrCard" class="zikr-card" hidden>
-    <div class="zikr-title" id="zikrTitle">🤲 Zikr Reminder</div>
+    <div class="zikr-title" id="zikrTitle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><polygon points="19 3 19.7 4.8 21.5 5.5 19.7 6.2 19 8 18.3 6.2 16.5 5.5 18.3 4.8" fill="currentColor" stroke="none"/></svg> Zikr Reminder</div>
     <div class="zikr-text" id="zikrText"></div>
     <div class="zikr-tip" id="zikrTip"></div>
     <button id="zikrDismissBtn" class="btn btn-primary">In Sha Allah, parhungi</button>
@@ -48,10 +48,12 @@
 
   <div id="prayerList" class="prayer-list"></div>
 
-  <button id="testAlarmBtn" class="btn btn-test">⏰ Test Alarm — Fajr 5 second mein bajega</button>
+  <button id="installBtn" class="btn btn-install"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> App Install karein — home screen par lagayein</button>
+
+  <button id="testAlarmBtn" class="btn btn-test"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> Test Alarm — Fajr 5 second mein bajega</button>
 
   <p class="note">
-    ⚠️ Sachi baat: ye web app hai. Alarm tabhi pakka bajega jab app khuli/foreground mein ho
+    Sachi baat: ye web app hai. Alarm tabhi pakka bajega jab app khuli/foreground mein ho
     (notification best-effort hai). Phone ke browser se lock-screen par native app jaisa
     exact alarm guarantee nahi hota — us ke liye Flutter wali native app hi asal rasta hai.
     Raat ko app khuli rakhein aur phone charging par lagayein.
@@ -67,7 +69,7 @@
 
   <div class="setting-card tahajjud-card">
     <div class="setting-row">
-      <span class="prayer-emoji">🌙</span>
+      <span class="prayer-emoji"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
       <span class="prayer-title">Tahajjud</span>
       <label class="switch">
         <input type="checkbox" id="tahajjudToggle">
@@ -89,19 +91,19 @@
     <p id="referenceEmpty" class="muted">Abhi koi reference photo nahi hai.<br>
     Baghair reference ke, alarm ke waqt li gayi pehli photo hi reference ban jayegi aur usi waqt se sakht checking shuru ho jayegi.</p>
   </div>
-  <button id="enrollBtn" class="btn btn-primary">📷 Apne JayeNamaz ki reference photo lein</button>
+  <button id="enrollBtn" class="btn btn-primary"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> Apne JayeNamaz ki reference photo lein</button>
 </main>
 
 <!-- ============ PERIOD MODE ============ -->
 <main id="view-period" class="view">
-  <h2>🩸 Period Mode</h2>
+  <h2><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 2C12 2 5.5 10.2 5.5 15a6.5 6.5 0 0 0 13 0C18.5 10.2 12 2 12 2Z" fill="#c1122f"/><path d="M9 15.2a3.2 3.2 0 0 0 2.2 3.2" stroke="#ffb3c1" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg> Period Mode</h2>
   <p class="note">Period ke dinon mein namaz ke alarms <b>nahi bajenge</b> — us ke bajaye har namaz ke
   waqt aik naram sa <b>zikr reminder</b> aayega, jo is halat mein parha ja sakta hai. Muddat khatam hote hi
   alarms khud wapas shuru ho jayenge.</p>
 
   <div class="setting-card period-card">
     <div class="setting-row">
-      <span class="prayer-emoji">🩸</span>
+      <span class="prayer-emoji"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 2C12 2 5.5 10.2 5.5 15a6.5 6.5 0 0 0 13 0C18.5 10.2 12 2 12 2Z" fill="#c1122f"/><path d="M9 15.2a3.2 3.2 0 0 0 2.2 3.2" stroke="#ffb3c1" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>
       <span class="prayer-title">Period Mode</span>
       <label class="switch">
         <input type="checkbox" id="periodToggle">
@@ -118,10 +120,10 @@
     </div>
     <p class="period-status" id="periodStatus"></p>
     <p class="muted small" id="periodLast"></p>
-    <button id="testZikrBtn" class="btn btn-test">🤲 Test Zikr Reminder — abhi dikhayein</button>
+    <button id="testZikrBtn" class="btn btn-test"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><polygon points="19 3 19.7 4.8 21.5 5.5 19.7 6.2 19 8 18.3 6.2 16.5 5.5 18.3 4.8" fill="currentColor" stroke="none"/></svg> Test Zikr Reminder — abhi dikhayein</button>
   </div>
 
-  <h2>💗 Apna khayal rakhein — Tips</h2>
+  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> Apna khayal rakhein — Tips</h2>
   <ul id="tipsList" class="tips-list"></ul>
   <p class="note">Ye sirf aam sehat ki tips hain, ilaaj nahi. Agar dard bohat zyada ho ya takleef barh jaye to doctor se mashwara zaroor karein.</p>
 </main>
@@ -144,20 +146,20 @@
 
     <div id="normalControls">
       <div class="swipe-control" id="swipePhoto">
-        <div class="swipe-thumb">📷</div>
+        <div class="swipe-thumb"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></div>
         <div class="swipe-text">Swipe karein — JayeNamaz ki photo</div>
       </div>
       <div class="swipe-control swipe-wazu" id="swipeWazu">
-        <div class="swipe-thumb">💧</div>
+        <div class="swipe-thumb"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></div>
         <div class="swipe-text">Swipe karein — Wazu karne gaya</div>
       </div>
       <p class="muted small center">Sirf swipe karne se kaam hoga, tap se nahi. Alarm photo ke baghair band nahi hoga.</p>
     </div>
 
     <div id="angryControls" hidden>
-      <div class="angry-warning">⚠️ 3 minute ho gaye! Ab koi wazu option nahi hai.<br>Sirf JayeNamaz ki photo hi is alarm ko band karegi.</div>
+      <div class="angry-warning"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> 3 minute ho gaye! Ab koi wazu option nahi hai.<br>Sirf JayeNamaz ki photo hi is alarm ko band karegi.</div>
       <div class="swipe-control swipe-angry" id="swipePhotoAngry">
-        <div class="swipe-thumb">📷</div>
+        <div class="swipe-thumb"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></div>
         <div class="swipe-text">Swipe karein — JayeNamaz ki photo</div>
       </div>
     </div>
@@ -172,7 +174,7 @@
   <canvas id="cameraCanvas" hidden></canvas>
   <div class="camera-actions">
     <div class="camera-hint" id="cameraHint">JayeNamaz ko frame mein rakhein aur photo lein</div>
-    <button id="captureBtn" class="btn btn-capture">📸 Photo lein</button>
+    <button id="captureBtn" class="btn btn-capture"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> Photo lein</button>
     <button id="cameraCancelBtn" class="btn btn-ghost">Wapas (alarm bajta rahega)</button>
   </div>
 </div>
@@ -180,7 +182,7 @@
 <!-- ============ SUCCESS TOAST ============ -->
 <div id="successBox" class="success-box" hidden>
   <div class="success-inner">
-    <div class="success-emoji">🤲</div>
+    <div class="success-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><polygon points="19 3 19.7 4.8 21.5 5.5 19.7 6.2 19 8 18.3 6.2 16.5 5.5 18.3 4.8" fill="currentColor" stroke="none"/></svg></div>
     <div class="success-points" id="successPoints">+10 honesty points</div>
     <div class="success-msg" id="successMsg"></div>
     <div class="success-note" id="successNote"></div>

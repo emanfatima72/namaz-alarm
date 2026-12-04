@@ -8,7 +8,8 @@
   --text: #1c2420;
   --muted: #6b7268;
 }
-html, body { height: 100%; }
+html, [hidden] { display: none !important; }
+body { height: 100%; }
 body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
@@ -61,7 +62,7 @@ body {
   background: var(--card); border-radius: 10px; padding: 10px 12px;
   box-shadow: 0 1px 4px rgba(0,0,0,0.08); font-size: 0.94rem; line-height: 1.5;
 }
-.tips-list li:before { content: "🌸 "; }
+.tips-list li:before { content: "• "; color: #c1122f; font-weight: 700; }
 .points-badge { margin-top: 8px; font-size: 0.95rem; color: #ffe9a8; }
 .level-line { font-size: 0.8rem; color: #d8e6e0; margin-top: 2px; }
 .tabs { display: flex; background: var(--card); border-bottom: 1px solid #ddd6c2; }
@@ -98,7 +99,13 @@ body {
 }
 .setting-card { flex-direction: column; align-items: stretch; }
 .setting-row { display: flex; align-items: center; gap: 12px; }
-.prayer-emoji { font-size: 1.4rem; }
+.prayer-emoji { display: inline-flex; color: var(--gold, #b8860b); }
+.prayer-emoji .ic { width: 26px; height: 26px; }
+.ic { width: 20px; height: 20px; vertical-align: -4px; }
+.app-icon { width: 34px; height: 34px; border-radius: 8px; vertical-align: -8px; margin-right: 6px; }
+.success-icon .ic { width: 64px; height: 64px; color: var(--gold, #d4a017); }
+.swipe-thumb .ic { width: 26px; height: 26px; }
+.btn .ic { margin-right: 6px; }
 .prayer-title { font-weight: 700; font-size: 1.05rem; flex: 1; }
 .prayer-time-display { font-size: 1.05rem; color: var(--teal); font-weight: 600; }
 .prayer-card input[type="time"], .setting-card input[type="time"] {
@@ -214,7 +221,7 @@ body {
   display: flex; align-items: center; justify-content: center; padding: 20px;
 }
 .success-inner { text-align: center; color: #fff; max-width: 420px; }
-.success-emoji { font-size: 3rem; }
+.success-icon { text-align: center; }
 .success-points { font-size: 1.6rem; font-weight: 900; color: var(--gold); margin: 10px 0; }
 .success-msg { font-size: 1.05rem; line-height: 1.55; }
 .success-note { font-size: 0.85rem; color: #cfe3dc; margin-top: 10px; }

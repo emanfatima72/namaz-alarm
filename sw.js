@@ -1,7 +1,7 @@
 /* sw.js — Offline cache for Namaz Alarm.
  * Cache-first: after the first load, the whole app works with no internet.
  */
-var CACHE_NAME = 'namaz-alarm-v3';
+var CACHE_NAME = 'namaz-alarm-v4';
 var ASSETS = [
   './',
   './index.html',

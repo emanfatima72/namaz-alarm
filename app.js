@@ -8,11 +8,11 @@
 
 /* ================= Defaults ================= */
 var PRAYERS = [
-  { name: 'Fajr', emoji: '🌅', def: '05:30' },
-  { name: 'Dhuhr', emoji: '☀️', def: '12:15' },
-  { name: 'Asr', emoji: '🌤️', def: '15:30' },
-  { name: 'Maghrib', emoji: '🌇', def: '17:10' },
-  { name: 'Isha', emoji: '🌙', def: '18:45' }
+  { name: 'Fajr', icon: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v8"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/><path d="M2 22h20"/><path d="M4.93 10.93l1.41 1.41"/><path d="M19.07 10.93l-1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/></svg>', def: '05:30' },
+  { name: 'Dhuhr', icon: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>', def: '12:15' },
+  { name: 'Asr', icon: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 22H7a5 5 0 1 1 4.9-6h1.1a5 5 0 0 1 0 10Z" transform="translate(0,-3) scale(0.95)"/><path d="M15 3v2"/><path d="M19 5l1.5-1.5" opacity="0"/></svg>', def: '15:30' },
+  { name: 'Maghrib', icon: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V2"/><path d="m8 6 4 4 4-4"/><path d="M16 18a4 4 0 0 0-8 0"/><path d="M2 22h20"/><path d="M4.93 10.93l1.41 1.41"/><path d="M19.07 10.93l-1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/></svg>', def: '17:10' },
+  { name: 'Isha', icon: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>', def: '18:45' }
 ];
 var TAHAAJUD_DEF_TIME = '03:30';
 var WAZU_RERING_MS = 3 * 60 * 1000; // exactly 3 minutes
@@ -69,9 +69,9 @@ function totalPoints() {
 }
 function allPrayerEntries() {
   var list = PRAYERS.map(function (p) {
-    return { name: p.name, emoji: p.emoji, time: settings.times[p.name], enabled: settings.enabled[p.name] };
+    return { name: p.name, icon: p.icon, time: settings.times[p.name], enabled: settings.enabled[p.name] };
   });
-  list.push({ name: 'Tahajjud', emoji: '🌙', time: settings.tahajjud.time, enabled: settings.tahajjud.enabled });
+  list.push({ name: 'Tahajjud', icon: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>', time: settings.tahajjud.time, enabled: settings.tahajjud.enabled });
   return list;
 }
 
@@ -91,7 +91,7 @@ function renderHome() {
     var card = document.createElement('div');
     card.className = 'prayer-card';
     card.innerHTML =
-      '<span class="prayer-emoji">' + p.emoji + '</span>' +
+      '<span class="prayer-emoji">' + p.icon + '</span>' +
       '<span class="prayer-title">' + p.name + (p.name === 'Tahajjud' ? ' <span class="muted small">(optional)</span>' : '') + '</span>' +
       '<span class="prayer-time-display">' + p.time + '</span>' +
       '<label class="switch"><input type="checkbox" ' + (p.enabled ? 'checked' : '') + ' data-toggle="' + p.name + '"><span class="slider"></span></label>';
@@ -134,7 +134,7 @@ function renderSettings() {
     var card = document.createElement('div');
     card.className = 'setting-card';
     card.innerHTML =
-      '<div class="setting-row"><span class="prayer-emoji">' + p.emoji + '</span>' +
+      '<div class="setting-row"><span class="prayer-emoji">' + p.icon + '</span>' +
       '<span class="prayer-title">' + p.name + '</span>' +
       '<input type="time" value="' + settings.times[p.name] + '" data-time="' + p.name + '"></div>' +
       '<div class="muted small">Default (Lahore, sardiyan): ' + p.def + '</div>';
@@ -171,9 +171,9 @@ function renderHistory() {
   var days = completions.map(function (c) { return todayStr(new Date(c.ts)); });
   var streak = window.NamazLogic.computeStreak(days, todayStr());
   $('pointsSummary').innerHTML =
-    '⭐ Kul honesty points: <b>' + pts + '</b><br>' +
-    '🏆 ' + window.NamazLogic.levelForPoints(pts) + '<br>' +
-    '🔥 Streak: <b>' + streak + '</b> din (lagatar din jin mein kam az kam aik namaz complete hui)';
+    '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor" stroke="none"/></svg> Kul honesty points: <b>' + pts + '</b><br>' +
+    '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> ' + window.NamazLogic.levelForPoints(pts) + '<br>' +
+    '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> Streak: <b>' + streak + '</b> din (lagatar din jin mein kam az kam aik namaz complete hui)';
   $('historyEmpty').style.display = completions.length ? 'none' : 'block';
   completions.slice().reverse().forEach(function (c) {
     var d = new Date(c.ts);
@@ -219,7 +219,7 @@ function startRinging(prayer, angry) {
   ringState = { prayer: prayer, angry: !!angry };
   $('ringingName').textContent = prayer;
   $('ringingClock').textContent = hhmm(new Date());
-  $('ringingLabel').textContent = angry ? '⚠️ Wazu ka waqt khatam — ab Namaz parho!' : 'Namaz ka waqt ho gaya';
+  $('ringingLabel').textContent = angry ? 'Wazu ka waqt khatam — ab Namaz parho!' : 'Namaz ka waqt ho gaya';
   $('ringingMsg').textContent = angry
     ? 'Alarm sirf JayeNamaz ki photo se band hoga.'
     : 'Uth jayein! ' + prayer + ' ki namaz ka waqt hai — namaz neend se behtar hai.';
@@ -267,7 +267,7 @@ function renderPeriodBanner() {
   var st = window.NamazLogic.periodStatus(period, todayStr());
   var banner = $('periodBanner');
   if (st.active) {
-    banner.textContent = '🩸 Period Mode ON — alarms band hain, zikr reminders aayenge · ' +
+    banner.textContent = 'Period Mode ON — alarms band hain, zikr reminders aayenge · ' +
       st.daysRemaining + ' din baqi (khatam: ' + st.endStr + ')';
     banner.hidden = false;
   } else {
@@ -285,13 +285,13 @@ function showZikrReminder(prayer) {
   var idx = dayOfYear * 7 + Math.max(0, names.indexOf(prayer));
   var zikr = window.NamazLogic.zikrForIndex(idx);
   var tip = window.NamazLogic.tipForIndex(idx);
-  $('zikrTitle').textContent = '🤲 Zikr Reminder — ' + prayer + ' ka waqt';
+  $('zikrTitle').textContent = 'Zikr Reminder — ' + prayer + ' ka waqt';
   $('zikrText').textContent = zikr;
-  $('zikrTip').textContent = '💗 Tip: ' + tip;
+  $('zikrTip').textContent = 'Tip: ' + tip;
   $('zikrCard').hidden = false;
   // Best-effort phone notification (app khuli ho to card hi asal reminder hai)
   if ('Notification' in window && Notification.permission === 'granted') {
-    try { new Notification('🤲 Zikr Reminder — ' + prayer, { body: zikr + '\nTip: ' + tip }); } catch (e) {}
+    try { new Notification('Zikr Reminder — ' + prayer, { body: zikr + '\nTip: ' + tip, icon: 'icons/icon-192.png' }); } catch (e) {}
   }
 }
 $('zikrDismissBtn').addEventListener('click', function () { $('zikrCard').hidden = true; });
@@ -303,7 +303,7 @@ function renderPeriod() {
   var st = window.NamazLogic.periodStatus(period, todayStr());
   var el = $('periodStatus');
   if (st.active) {
-    el.textContent = '🩸 Period Mode ON hai — alarms band hain, har namaz ke waqt zikr reminder aayega. ' +
+    el.textContent = 'Period Mode ON hai — alarms band hain, har namaz ke waqt zikr reminder aayega. ' +
       st.daysRemaining + ' din baqi (khatam: ' + st.endStr + ').';
   } else if (period.enabled && st.endStr && todayStr() < period.start) {
     el.textContent = 'Period Mode ON hai, lekin shuru ki tareekh (' + period.start + ') abhi aayi nahi — tab tak alarms aam tareeqay se bajenge.';
@@ -556,6 +556,25 @@ $('testAlarmBtn').addEventListener('click', function () {
   }
   alert('Test alarm 5 second mein bajega (Fajr). Wazu wala rasta bhi try karein: wazu swipe ke 3 minute baad angry mode aayega.');
   setTimeout(function () { startRinging('Fajr', false); }, 5000);
+});
+
+/* ================= Install (PWA) ================= */
+var deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+window.addEventListener('appinstalled', function () {
+  deferredInstallPrompt = null;
+  var b = $('installBtn'); if (b) b.hidden = true;
+});
+$('installBtn').addEventListener('click', function () {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(function () { deferredInstallPrompt = null; });
+  } else {
+    alert('Install karne ke liye Chrome ke upar-right menu (teen dots) par tap karein, phir "Install app" ya "Add to Home Screen" chunein. Agar app pehle se installed hai to ye button kaam nahi karega — home screen par icon check karein.');
+  }
 });
 
 /* ================= Init ================= */
