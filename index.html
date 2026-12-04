@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#073b3a">
+<title>Namaz Alarm</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="app-header">
+  <h1>🕌 Namaz Alarm</h1>
+  <button id="periodBtn" class="period-btn" title="Period Mode" aria-label="Period Mode">
+    <svg viewBox="0 0 24 24" class="drop-icon" aria-hidden="true"><path d="M12 2C12 2 5.5 10.2 5.5 15a6.5 6.5 0 0 0 13 0C18.5 10.2 12 2 12 2Z" fill="#c1122f"/><path d="M9 15.2a3.2 3.2 0 0 0 2.2 3.2" stroke="#ffb3c1" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+    <span id="periodDot" class="period-dot" hidden></span>
+  </button>
+  <div class="points-badge">
+    <span id="pointsTotal">0</span> honesty points · <span id="streakCount">0</span> din streak
+    <div class="level-line" id="levelName">Level 1 — Shuruaat</div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-view="home">Home</button>
+  <button class="tab" data-view="settings">Settings</button>
+  <button class="tab" data-view="history">History</button>
+</nav>
+
+<!-- ============ HOME ============ -->
+<main id="view-home" class="view active">
+  <div id="periodBanner" class="period-banner" hidden></div>
+
+  <div id="zikrCard" class="zikr-card" hidden>
+    <div class="zikr-title" id="zikrTitle">🤲 Zikr Reminder</div>
+    <div class="zikr-text" id="zikrText"></div>
+    <div class="zikr-tip" id="zikrTip"></div>
+    <button id="zikrDismissBtn" class="btn btn-primary">In Sha Allah, parhungi</button>
+  </div>
+
+  <div class="next-card">
+    <div class="next-label">Agli namaz</div>
+    <div class="next-name" id="nextPrayer">—</div>
+    <div class="next-time" id="nextTime">—</div>
+  </div>
+
+  <div id="prayerList" class="prayer-list"></div>
+
+  <button id="testAlarmBtn" class="btn btn-test">⏰ Test Alarm — Fajr 5 second mein bajega</button>
+
+  <p class="note">
+    ⚠️ Sachi baat: ye web app hai. Alarm tabhi pakka bajega jab app khuli/foreground mein ho
+    (notification best-effort hai). Phone ke browser se lock-screen par native app jaisa
+    exact alarm guarantee nahi hota — us ke liye Flutter wali native app hi asal rasta hai.
+    Raat ko app khuli rakhein aur phone charging par lagayein.
+  </p>
+</main>
+
+<!-- ============ SETTINGS ============ -->
+<main id="view-settings" class="view">
+  <h2>Namaz ki timings</h2>
+  <p class="note">Ye default timings Lahore ki sardiyon ki aam timings hain. Garmiyon/sardiyon ke
+  hisaab se har namaz ka time aap khud yahan se badal sakti hain — change foran save ho jata hai.</p>
+  <div id="settingsList" class="prayer-list"></div>
+
+  <div class="setting-card tahajjud-card">
+    <div class="setting-row">
+      <span class="prayer-emoji">🌙</span>
+      <span class="prayer-title">Tahajjud</span>
+      <label class="switch">
+        <input type="checkbox" id="tahajjudToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="setting-row">
+      <span class="muted">Tahajjud ka time</span>
+      <input type="time" id="tahajjudTime" value="03:30">
+    </div>
+    <p class="muted small">Toggle ON ho to Tahajjud ka alarm baaki namazon ki tarah bajega. OFF ho to kabhi nahi bajega.</p>
+  </div>
+
+  <h2>JayeNamaz ki reference photo</h2>
+  <p class="note">Alarm sirf <b>aap ke apne JayeNamaz</b> ki photo se band hoga. Pehle yahan apne
+  JayeNamaz ki aik reference photo lein (sirf camera se — gallery ka option is app mein hai hi nahi).</p>
+  <div id="referenceBox" class="reference-box">
+    <img id="referenceImg" alt="JayeNamaz reference photo" hidden>
+    <p id="referenceEmpty" class="muted">Abhi koi reference photo nahi hai.<br>
+    Baghair reference ke, alarm ke waqt li gayi pehli photo hi reference ban jayegi aur usi waqt se sakht checking shuru ho jayegi.</p>
+  </div>
+  <button id="enrollBtn" class="btn btn-primary">📷 Apne JayeNamaz ki reference photo lein</button>
+</main>
+
+<!-- ============ PERIOD MODE ============ -->
+<main id="view-period" class="view">
+  <h2>🩸 Period Mode</h2>
+  <p class="note">Period ke dinon mein namaz ke alarms <b>nahi bajenge</b> — us ke bajaye har namaz ke
+  waqt aik naram sa <b>zikr reminder</b> aayega, jo is halat mein parha ja sakta hai. Muddat khatam hote hi
+  alarms khud wapas shuru ho jayenge.</p>
+
+  <div class="setting-card period-card">
+    <div class="setting-row">
+      <span class="prayer-emoji">🩸</span>
+      <span class="prayer-title">Period Mode</span>
+      <label class="switch">
+        <input type="checkbox" id="periodToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="setting-row">
+      <span class="muted">Shuru ki tareekh (start date)</span>
+      <input type="date" id="periodStart">
+    </div>
+    <div class="setting-row">
+      <span class="muted">Kitne din tak? (duration)</span>
+      <input type="number" id="periodDuration" min="1" max="15" step="1" value="7">
+    </div>
+    <p class="period-status" id="periodStatus"></p>
+    <p class="muted small" id="periodLast"></p>
+    <button id="testZikrBtn" class="btn btn-test">🤲 Test Zikr Reminder — abhi dikhayein</button>
+  </div>
+
+  <h2>💗 Apna khayal rakhein — Tips</h2>
+  <ul id="tipsList" class="tips-list"></ul>
+  <p class="note">Ye sirf aam sehat ki tips hain, ilaaj nahi. Agar dard bohat zyada ho ya takleef barh jaye to doctor se mashwara zaroor karein.</p>
+</main>
+
+<!-- ============ HISTORY ============ -->
+<main id="view-history" class="view">
+  <h2>History</h2>
+  <div class="points-summary" id="pointsSummary"></div>
+  <div id="historyList" class="history-list"></div>
+  <p id="historyEmpty" class="muted">Abhi koi namaz complete nahi hui. Pehla alarm bajne dein!</p>
+</main>
+
+<!-- ============ RINGING SCREEN ============ -->
+<div id="ringing" class="ringing" hidden>
+  <div class="ringing-inner">
+    <div class="ringing-label" id="ringingLabel">Namaz ka waqt ho gaya</div>
+    <div class="ringing-name" id="ringingName">Fajr</div>
+    <div class="ringing-time" id="ringingClock">05:30</div>
+    <div class="ringing-msg" id="ringingMsg">Uth jayein! Namaz neend se behtar hai.</div>
+
+    <div id="normalControls">
+      <div class="swipe-control" id="swipePhoto">
+        <div class="swipe-thumb">📷</div>
+        <div class="swipe-text">Swipe karein — JayeNamaz ki photo</div>
+      </div>
+      <div class="swipe-control swipe-wazu" id="swipeWazu">
+        <div class="swipe-thumb">💧</div>
+        <div class="swipe-text">Swipe karein — Wazu karne gaya</div>
+      </div>
+      <p class="muted small center">Sirf swipe karne se kaam hoga, tap se nahi. Alarm photo ke baghair band nahi hoga.</p>
+    </div>
+
+    <div id="angryControls" hidden>
+      <div class="angry-warning">⚠️ 3 minute ho gaye! Ab koi wazu option nahi hai.<br>Sirf JayeNamaz ki photo hi is alarm ko band karegi.</div>
+      <div class="swipe-control swipe-angry" id="swipePhotoAngry">
+        <div class="swipe-thumb">📷</div>
+        <div class="swipe-text">Swipe karein — JayeNamaz ki photo</div>
+      </div>
+    </div>
+
+    <div id="ringError" class="ring-error" hidden></div>
+  </div>
+</div>
+
+<!-- ============ CAMERA OVERLAY ============ -->
+<div id="cameraOverlay" class="camera-overlay" hidden>
+  <video id="cameraVideo" autoplay playsinline></video>
+  <canvas id="cameraCanvas" hidden></canvas>
+  <div class="camera-actions">
+    <div class="camera-hint" id="cameraHint">JayeNamaz ko frame mein rakhein aur photo lein</div>
+    <button id="captureBtn" class="btn btn-capture">📸 Photo lein</button>
+    <button id="cameraCancelBtn" class="btn btn-ghost">Wapas (alarm bajta rahega)</button>
+  </div>
+</div>
+
+<!-- ============ SUCCESS TOAST ============ -->
+<div id="successBox" class="success-box" hidden>
+  <div class="success-inner">
+    <div class="success-emoji">🤲</div>
+    <div class="success-points" id="successPoints">+10 honesty points</div>
+    <div class="success-msg" id="successMsg"></div>
+    <div class="success-note" id="successNote"></div>
+    <button id="successOkBtn" class="btn btn-primary">Alhamdulillah</button>
+  </div>
+</div>
+
+<script src="compare.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
