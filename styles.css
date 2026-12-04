@@ -8,7 +8,7 @@
   --text: #1c2420;
   --muted: #6b7268;
 }
-html, [hidden] { display: none !important; }
+[hidden] { display: none !important; }
 body { height: 100%; }
 body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
